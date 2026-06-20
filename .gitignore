@@ -1,0 +1,50 @@
+updates_needed.md
+
+# ==========================================
+# 1. Local OS Metadata
+# ==========================================
+.DS_Store
+**/.DS_Store
+Thumbs.db
+
+# ==========================================
+# 2. Python & Virtual Environments
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# ==========================================
+# 3. Cloud Credentials & Configs (CRITICAL)
+# ==========================================
+.env
+# Note: We track .env.example so others know what keys they need, but ignore the real .env
+! .env.example 
+
+.aws/
+aws_staging/
+**/.aws_staging/
+**/sso/cache/
+**/cli/cache/
+
+# ==========================================
+# 4. Local Data & Model Binaries
+# ==========================================
+# Prevent uploading the raw LBNL synthetic data or temporary S3 downloads
+S3_Staging/
+data/
+*.csv
+*.parquet
+configs/manual_configs/demo_agent.yaml
+
+# Prevent uploading massive ML model weights
+*.pkl
+*.cbm
+*.joblib
+*.pt
+*.pth

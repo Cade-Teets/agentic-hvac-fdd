@@ -1,0 +1,14 @@
+# /Fault_Detection_Models/training_pipeline/Dockerfile
+FROM python:3.10-slim
+
+WORKDIR /workspace
+
+# Install your specific ML requirements and Jupyter
+COPY requirements_dev.txt .
+RUN pip install --no-cache-dir -r requirements_dev.txt jupyterlab
+
+# Expose the standard Jupyter port
+EXPOSE 8888
+
+# Boot the Jupyter server and inject the secure token from the environment
+CMD jupyter lab --ip=127.0.0.1 --port=8888 --no-browser --allow-root --ServerApp.disable_checkpoints=True --NotebookApp.token="${JUPYTER_TOKEN}"

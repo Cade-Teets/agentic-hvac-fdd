@@ -1,0 +1,77 @@
+# =============================================================================
+# configs/run_forecast.yaml
+# Configuration for the full Chronos-2 forecast pipeline.
+# Used by run_forecast.py to orchestrate all three steps:
+#   1. chronos2-forecast.py  (Chronos-2 inference)
+#   2. generic_staging_model_v2.py  (feature engineering, forecast mode)
+#   3. version2.py  (CatBoost fault classification)
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# STEP 1: Chronos-2 Forecasting
+# -----------------------------------------------------------------------------
+forecasting:
+  # Root folder containing forecast-ready _processed.csv files
+  # Subfolder structure must be: input_dir/Q1/, input_dir/Q2/, etc.
+  input_dir: "S3_Staging/data/processed/forecast_ready"
+
+  # Quarters to run. Comment out any quarter to skip it.
+  quarters:
+    - Q1
+    - Q2
+    - Q3
+    - Q4
+
+  # Output directory for _forecast.csv files
+  # Script will create Qx subfolders automatically
+  output_dir: "S3_Staging/data/forecast"
+
+  # Chronos-2 model parameters (fixed, do not change)
+  context_length: 720    # 30 days x 24 hrs
+  prediction_length: 168  # 7 days x 24 hrs
+
+# -----------------------------------------------------------------------------
+# STEP 2: Feature Engineering (generic_staging_model_v2.py)
+# -----------------------------------------------------------------------------
+data_routing:
+  # Input: forecast output from Step 1
+  base_features_data_path: "S3_Staging/data/forecast"
+
+  # Output: forecast_processed CSVs ready for CatBoost
+  advanced_features_output_dir: "S3_Staging/data/forecast_processed"
+
+  output_name: "forecast_features"
+
+final_preprocessing_settings:
+  mode: "forecast"
+  data_type: "forecast"
+  load_forecasted: true
+  drop_sparse_rows_bms: false
+  label: "Normal"    # Placeholder label; overwritten by CatBoost predictions
+
+transform_settings:
+  quantile_transform_features:
+    - coil_temp_delta
+    - zone_supply_delta
+    - outside_zone_delta
+
+  # Reference BMS data used to fit the QuantileTransformer.
+  # Must be full-season _processed.csv files (same RTUs as forecast targets).
+  # Root folder of forecast-ready BMS data. Script will glob all Q*/BMS_RTU_*_processed.csv inside.
+  reference_data_dir: "S3_Staging/data/processed/forecast_ready"
+
+# -----------------------------------------------------------------------------
+# STEP 3: CatBoost Fault Classification (version2.py)
+# -----------------------------------------------------------------------------
+Fault_Detection_routing:
+  # CatBoost model weights (same model used in BMS pipeline)
+  model_input_data_path: "Fault_Detection_Models/models/generic_staging/staging_model_v1.cbm"
+
+  # Input: feature-engineered forecast data from Step 2
+  processed_data_path: "S3_Staging/data/forecast_processed"
+
+  # Output: fault event JSON files per RTU
+  model_output_dir: "S3_Staging/outputs/forecast_results"
+
+  # Optional: restrict to specific RTUs (null = run all)
+  target_rtus: null

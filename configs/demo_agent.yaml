@@ -1,0 +1,17 @@
+# ─── Demo Agent Config ───────────────────────────────────────────
+# Used by run_demo_agent.py for the standardized diagnostic agent demo
+
+building_metadata:
+  name: "BMS"
+
+# ─── Fault Detection ─────────────────────────────────────────────
+Fault_Detection_routing:
+  model_input_data_path: "S3_Staging/trained_weights/staging_model_v1.cbm"
+  processed_data_path: "S3_Staging/data/processed/completed/generic_staging/bms.csv"
+  model_output_dir: "S3_Staging/trigger_events/"
+  target_rtus: ["O01", "O02", "O03", "O05", "O06", "O07", "O08", "O09", "O10", "O11", "O12", "O24", "O25", "O29", "O36", "O38", "O39", "O40"]
+
+# ─── Agent ───────────────────────────────────────────────────────
+data_type: "bms"
+cooling_mode: "always on"
+notes: "Cooling was intentionally kept on during this data run. Use only sensor values present in the JSON event. Use safe wording because the input is event-level summary data, not full raw time-series data."

@@ -1,0 +1,25 @@
+data_routing:
+  base_features_data_path: "BMS_RTU_O25_Q3_forecast.csv"
+  advanced_features_output_dir: "./"
+  advanced_features_data_path: "./"
+  completed_data_output_dir: "./"
+  output_name: "O25_Q3_forecasted"
+
+final_preprocessing_settings:
+  load_bms: false
+  load_field: false
+  load_sim: false
+  load_forecasted: true
+  drop_sparse_rows_bms: false
+  label: "Unlabeled"
+
+transform_settings:
+  quantile_transform_features: ['coil_temp_delta', 'zone_supply_delta', 'outside_zone_delta', 'outdoor_enthalpy']
+  final_field_features: ['label', 'datetime', 'coil_temp_delta_scaled', 'zone_supply_delta_scaled', 'outside_zone_delta_scaled', 'outdoor_enthalpy_scaled']
+  reference_data_paths: ["BMS_RTU_O25_Q1_processed.csv", "BMS_RTU_O25_Q3_processed.csv"]
+
+Fault_Detection_routing:
+  model_input_data_path: "staging_model_v1.cbm"
+  processed_data_path: "O25_Q3_forecasted_processed.csv"
+  model_output_dir: "./"
+  target_rtus: ["O25"]

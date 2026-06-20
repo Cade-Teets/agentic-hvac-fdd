@@ -1,0 +1,45 @@
+# lbnl_sim.yaml
+building_metadata:
+  name: "LBNL Sim"
+
+# THE TRANSLATOR: "Raw_Name": "Standardized_Name"
+column_mapping:
+  "Datetime": "datetime"
+  "ZA_TEMP": "zone_temp"
+  "RTU_OA_TEMP": "outside_air_temp"
+  "RTU_SA_TEMP": "supply_air_temp"
+  "RTU_MA_TEMP": "mixed_air_temp"
+  "RTU_OA_HUM": "outside_humidity"
+  "RTU_STG_STA": "staging_status"
+
+
+# Only for the Base Pipeline
+# LOGIC FLAGS: Tells the pipeline which steps to run
+pipeline_settings:
+  # BMS dataset of datasets:
+  requires_dataset_splitting: false
+  # Says if weather data needs to added.
+  # Careful, you need to manually add a weather dataset that mostly overlaps,
+  # with BMS datetimes, as only the overlapping periods will be saved.
+  requires_weather_data: false
+  external_data_path: "data/external/BMT.csv"
+
+  # For BMS to merge MAT and Cooling Stage Info
+  requires_mixed_temp_data: false
+  requires_cooling_stage_data: false
+  # Paths to datasets
+  external_mixed_temp_data_path: "data/external/MAT-2024/"
+  external_cooling_stage_data_path: "data/external/CoolingStage-2024/"
+
+  # Requires to strip the F and % for bms
+  requires_strip_and_cast: false
+
+  # Says if a Fahrenheit to Celsius conversion is required
+  requires_F_to_C: true
+
+  # Says if staging status conversion is required to align with bms
+  requires_stg_conversion: true
+
+  # Which building data schema will be used. V1 validates 
+  # air side requirements, while V2 adds staging logic
+  schema_version: "v2"

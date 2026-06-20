@@ -1,0 +1,247 @@
+[
+  {
+    "event_id": "EVT-101",
+    "temporal_boundaries": {
+      "start_time": "2024-02-21T20:00:00",
+      "end_time": "2024-02-22T00:00:00",
+      "total_duration_hours": 5
+    },
+    "rtu_id": "O25",
+    "raw_sensor_vital_signs": {
+      "outside_air_temp_mean_F": 57.3,
+      "supply_air_temp_mean_F": 69.3,
+      "supply_air_temp_min_F": 67.5,
+      "supply_air_temp_max_F": 70.8,
+      "zone_temp_mean_F": 70.4,
+      "zone_temp_max_F": 70.4,
+      "outside_humidity_mean_pct": 41.6,
+      "stage_1_activated": true,
+      "stage_1_active_hours": 5,
+      "stage_1_active_pct": 100.0,
+      "stage_2_activated": true,
+      "stage_2_active_hours": 4,
+      "stage_2_active_pct": 80.0,
+      "stage_pattern": "Stage 1 was active. Stage 2 was also active for a portion (80.0%) of the time."
+    },
+    "catboost_model_reasoning": {
+      "top_prediction_drivers": [
+        {
+          "feature": "zone_supply_delta_scaled",
+          "impact_direction": "Increased fault probability",
+          "relative_weight": 5.001
+        },
+        {
+          "feature": "outdoor_enthalpy_scaled",
+          "impact_direction": "Increased fault probability",
+          "relative_weight": 2.998
+        },
+        {
+          "feature": "outside_zone_delta_scaled",
+          "impact_direction": "Decreased fault probability",
+          "relative_weight": 1.097
+        },
+        {
+          "feature": "coil_temp_delta_scaled",
+          "impact_direction": "Increased fault probability",
+          "relative_weight": 0.222
+        }
+      ]
+    }
+  },
+  {
+    "event_id": "EVT-102",
+    "temporal_boundaries": {
+      "start_time": "2024-02-22T04:00:00",
+      "end_time": "2024-02-22T08:00:00",
+      "total_duration_hours": 5
+    },
+    "rtu_id": "O25",
+    "raw_sensor_vital_signs": {
+      "outside_air_temp_mean_F": 53.6,
+      "supply_air_temp_mean_F": 67.8,
+      "supply_air_temp_min_F": 67.1,
+      "supply_air_temp_max_F": 68.2,
+      "zone_temp_mean_F": 70.5,
+      "zone_temp_max_F": 70.5,
+      "outside_humidity_mean_pct": 66.3,
+      "stage_1_activated": true,
+      "stage_1_active_hours": 5,
+      "stage_1_active_pct": 100.0,
+      "stage_2_activated": true,
+      "stage_2_active_hours": 5,
+      "stage_2_active_pct": 100.0,
+      "stage_pattern": "Both Stage 1 and Stage 2 were concurrently active for the observed duration."
+    },
+    "catboost_model_reasoning": {
+      "top_prediction_drivers": [
+        {
+          "feature": "zone_supply_delta_scaled",
+          "impact_direction": "Increased fault probability",
+          "relative_weight": 3.242
+        },
+        {
+          "feature": "outside_zone_delta_scaled",
+          "impact_direction": "Increased fault probability",
+          "relative_weight": 0.722
+        },
+        {
+          "feature": "coil_temp_delta_scaled",
+          "impact_direction": "Decreased fault probability",
+          "relative_weight": 0.642
+        },
+        {
+          "feature": "outdoor_enthalpy_scaled",
+          "impact_direction": "Increased fault probability",
+          "relative_weight": 0.193
+        }
+      ]
+    }
+  },
+  {
+    "event_id": "EVT-103",
+    "temporal_boundaries": {
+      "start_time": "2024-02-22T11:00:00",
+      "end_time": "2024-02-22T14:00:00",
+      "total_duration_hours": 4
+    },
+    "rtu_id": "O25",
+    "raw_sensor_vital_signs": {
+      "outside_air_temp_mean_F": 52.0,
+      "supply_air_temp_mean_F": 67.0,
+      "supply_air_temp_min_F": 66.6,
+      "supply_air_temp_max_F": 67.6,
+      "zone_temp_mean_F": 70.4,
+      "zone_temp_max_F": 70.5,
+      "outside_humidity_mean_pct": 70.9,
+      "stage_1_activated": true,
+      "stage_1_active_hours": 4,
+      "stage_1_active_pct": 100.0,
+      "stage_2_activated": true,
+      "stage_2_active_hours": 4,
+      "stage_2_active_pct": 100.0,
+      "stage_pattern": "Both Stage 1 and Stage 2 were concurrently active for the observed duration."
+    },
+    "catboost_model_reasoning": {
+      "top_prediction_drivers": [
+        {
+          "feature": "outdoor_enthalpy_scaled",
+          "impact_direction": "Increased fault probability",
+          "relative_weight": 1.772
+        },
+        {
+          "feature": "outside_zone_delta_scaled",
+          "impact_direction": "Increased fault probability",
+          "relative_weight": 1.487
+        },
+        {
+          "feature": "zone_supply_delta_scaled",
+          "impact_direction": "Increased fault probability",
+          "relative_weight": 1.269
+        },
+        {
+          "feature": "coil_temp_delta_scaled",
+          "impact_direction": "Decreased fault probability",
+          "relative_weight": 0.466
+        }
+      ]
+    }
+  },
+  {
+    "event_id": "EVT-104",
+    "temporal_boundaries": {
+      "start_time": "2024-02-22T17:00:00",
+      "end_time": "2024-02-22T19:00:00",
+      "total_duration_hours": 3
+    },
+    "rtu_id": "O25",
+    "raw_sensor_vital_signs": {
+      "outside_air_temp_mean_F": 53.1,
+      "supply_air_temp_mean_F": 67.2,
+      "supply_air_temp_min_F": 67.1,
+      "supply_air_temp_max_F": 67.3,
+      "zone_temp_mean_F": 70.6,
+      "zone_temp_max_F": 70.6,
+      "outside_humidity_mean_pct": 95.8,
+      "stage_1_activated": true,
+      "stage_1_active_hours": 3,
+      "stage_1_active_pct": 100.0,
+      "stage_2_activated": true,
+      "stage_2_active_hours": 3,
+      "stage_2_active_pct": 100.0,
+      "stage_pattern": "Both Stage 1 and Stage 2 were concurrently active for the observed duration."
+    },
+    "catboost_model_reasoning": {
+      "top_prediction_drivers": [
+        {
+          "feature": "outside_zone_delta_scaled",
+          "impact_direction": "Increased fault probability",
+          "relative_weight": 3.592
+        },
+        {
+          "feature": "zone_supply_delta_scaled",
+          "impact_direction": "Increased fault probability",
+          "relative_weight": 2.139
+        },
+        {
+          "feature": "outdoor_enthalpy_scaled",
+          "impact_direction": "Decreased fault probability",
+          "relative_weight": 1.861
+        },
+        {
+          "feature": "coil_temp_delta_scaled",
+          "impact_direction": "Increased fault probability",
+          "relative_weight": 1.046
+        }
+      ]
+    }
+  },
+  {
+    "event_id": "EVT-105",
+    "temporal_boundaries": {
+      "start_time": "2024-02-23T17:00:00",
+      "end_time": "2024-02-23T23:00:00",
+      "total_duration_hours": 7
+    },
+    "rtu_id": "O25",
+    "raw_sensor_vital_signs": {
+      "outside_air_temp_mean_F": 55.4,
+      "supply_air_temp_mean_F": 68.9,
+      "supply_air_temp_min_F": 67.1,
+      "supply_air_temp_max_F": 69.7,
+      "zone_temp_mean_F": 70.2,
+      "zone_temp_max_F": 70.4,
+      "outside_humidity_mean_pct": 41.5,
+      "stage_1_activated": true,
+      "stage_1_active_hours": 7,
+      "stage_1_active_pct": 100.0,
+      "stage_2_activated": true,
+      "stage_2_active_hours": 7,
+      "stage_2_active_pct": 100.0,
+      "stage_pattern": "Both Stage 1 and Stage 2 were concurrently active for the observed duration."
+    },
+    "catboost_model_reasoning": {
+      "top_prediction_drivers": [
+        {
+          "feature": "zone_supply_delta_scaled",
+          "impact_direction": "Increased fault probability",
+          "relative_weight": 4.381
+        },
+        {
+          "feature": "outdoor_enthalpy_scaled",
+          "impact_direction": "Increased fault probability",
+          "relative_weight": 3.229
+        },
+        {
+          "feature": "outside_zone_delta_scaled",
+          "impact_direction": "Decreased fault probability",
+          "relative_weight": 0.88
+        },
+        {
+          "feature": "coil_temp_delta_scaled",
+          "impact_direction": "Decreased fault probability",
+          "relative_weight": 0.14
+        }
+      ]
+    }
+  }
+]

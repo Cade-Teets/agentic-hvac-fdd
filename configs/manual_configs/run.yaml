@@ -1,0 +1,106 @@
+# lbnl_sim.yaml
+building_metadata:
+  name: "BMS"
+
+
+#
+# --------------------------------PREPROCESSING----------------------------------
+#
+
+# Paths relative to where the container/script is executed (Preprocessing folder)
+data_routing:
+  raw_data_path: 
+  base_features_output_dir: 
+  base_features_data_path: "S3_Staging/data/processed/base_features/Sim/RTU_sim_baseline_processed.csv"
+  advanced_features_output_dir: "S3_Staging/data/processed/advanced_features/generic_staging/"
+  advanced_features_data_path: "S3_Staging/data/processed/advanced_features/generic_staging/"
+  completed_data_output_dir: "S3_Staging/data/processed/completed/generic_staging/"
+
+  output_name: "Sim_NotStaging"
+
+# THE TRANSLATOR: "Raw_Name": "Standardized_Name"
+column_mapping:
+  'Timestamp': 'datetime'
+  'Murfreesboro, TN, US Temperature': 'outside_air_temp'
+  'Zone Temperature': 'zone_temp'
+  'Discharge Temperature': 'supply_air_temp'
+  'Cooling Demand': 'cooling_demand'
+  
+
+# LOGIC FLAGS: Tells the pipeline which steps to run
+pipeline_settings:
+
+  # BMS is a dataset of datasets, so this requires splitting
+  requires_dataset_splitting: true
+
+  # Says if weather data needs to added.
+  # Careful, you need to manually add a weather dataset that mostly overlaps,
+  # with BMS datetimes, as only the overlapping periods will be saved.
+  requires_weather_data: true
+  external_weather_data_path: "data/external/MBT.csv"
+
+  # For BMS to merge MAT and Cooling Stage Info
+  requires_mixed_temp_data: true
+  requires_cooling_stage_data: true
+  # Paths to datasets
+  external_mixed_temp_data_path: "data/external/MAT-2024/"
+  external_cooling_stage_data_path: "data/external/CoolingStage-2024/"
+
+  # Requires to strip the F and % for bms
+  requires_strip_and_cast: true
+
+  # Says if a Fahrenheit to Celsius conversion is required
+  requires_F_to_C: true
+
+  # Says if staging status conversion is required to align with bms
+  requires_stg_conversion: false
+
+  # Which building data schema will be used. V1 validates 
+  # air side requirements, while V2 adds staging logic
+  schema_version: "v2"
+
+final_preprocessing_settings:
+  # Whether to load the BMS dataset, and/or the field dataset. If false, the pipeline will expect the data to already be in the processed_data_path.
+  load_bms: false
+  load_field: false
+  load_sim: true
+
+  # Whether to drop rows based off amount of datapoints available. RTUs without enough data, the transformation will be noisy and not useful for modeling.
+  # Check true for BMS, as some RTUs have very sparse data and would add noise to the model training and evaluation.
+  drop_sparse_rows_bms: false
+
+  # Option Unfaulted, Staging, or Unlabeled
+  label: "Unfaulted"
+
+transform_settings:
+  # Whether to run the splitting pipeline that creates train-test splits for modeling
+  quantile_transform_features: ['coil_temp_delta', 'zone_supply_delta', 'outside_zone_delta', 'outdoor_enthalpy']
+  final_field_features: ['label', 'datetime', 'coil_temp_delta_scaled', 'zone_supply_delta_scaled', 'outside_zone_delta_scaled', 'outdoor_enthalpy_scaled']
+
+
+#
+# --------------------------------FAULT DETECTION----------------------------------
+#
+
+Fault_Detection_routing:
+  # Paths relative to where the container/script is executed (Fault_Detection_Models folder)
+  model_input_data_path: "S3_Staging/trained_weights/staging_model_v1.cbm"
+
+  # The processed_data_path determines which data the model will run on.
+  # At the moment, the only working options are 'bms.csv' and 'bms_forecasting.csv'
+  processed_data_path: "S3_Staging/data/processed/completed/generic_staging/bms_forecasting.csv"
+  model_output_dir: "S3_Staging/trigger_events/"
+  # Optional: specify which RTUs to run the model on (if None, runs on all available RTUs in the dataset) 
+  target_rtus: 
+
+
+#
+# --------------------------------LLM----------------------------------
+#
+
+# For consistent results between all Capstone Components (FD, LLM, Forecasting, UI).
+# Only use "forecast" or "bms" for the data_type.
+data_type: "forecast"
+
+cooling_mode: "always on"
+notes: "Cooling was intentionally kept on during this data run. Use only sensor values present in the JSON event. Use safe wording because the input is event-level summary data, not full raw time-series data. Also the sensor data is forecasted."

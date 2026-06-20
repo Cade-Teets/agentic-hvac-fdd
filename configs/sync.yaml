@@ -1,0 +1,9 @@
+# configs/sync.yaml
+data_requirements:
+  specify: False
+  # Will only downlaod data from specific paths if above is true
+  paths:
+    - "S3_Staging/data/raw_csv/"
+    - "S3_Staging/data/processed/base_features/"
+    - "S3_Staging/data/processed/advanced_features/"
+    - "S3_Staging/data/processed/completed/"

@@ -1,0 +1,60 @@
+{
+  "rtu_id": "O25",
+  "total_reports": 6,
+  "reports": [
+    {
+      "event_id": "EVT-106",
+      "timestamp": "2026-05-24T22:20:38.509961",
+      "evaluation_passed": true,
+      "detection": "Unit flagged for elevated supply air temperature averaging 67.4\u00b0F \u2014 12.4\u00b0F above the 55\u00b0F discharge target \u2014 with both cooling stages active and OAT at 50.8\u00b0F.",
+      "diagnosis_summary": "SAT averaged 67.4\u00b0F (range: 64.8\u201370.3\u00b0F) against a 55\u00b0F target, with Stage 1 at 100% and Stage 2 at 75% for the 4-hour event. Zone temp averaged 70.4\u00b0F \u2014 below the 75\u00b0F occupied setpoint \u2014 so active cooling demand cannot be confirmed without checking occupancy in BMS. OAT at 50.8\u00b0F is below the 55\u00b0F",
+      "missing_data": [],
+      "forbidden_terms": []
+    },
+    {
+      "event_id": "EVT-108",
+      "timestamp": "2026-05-24T23:04:04.303789",
+      "evaluation_passed": true,
+      "detection": "Unit flagged for supply air temperature averaging 69.2\u00b0F \u2014 14.2\u00b0F above the 55\u00b0F discharge target \u2014 with both cooling stages active and OAT at 56.0\u00b0F.",
+      "diagnosis_summary": "SAT averaged 69.2\u00b0F (range: 66.7\u201371.6\u00b0F) against a 55\u00b0F target, with Stage 1 at 100% and Stage 2 at 66.7% across the 3-hour event. OAT at 56.0\u00b0F is above the 55\u00b0F cooling lockout threshold, so lockout is not expected. Zone temp averaged 70.3\u00b0F \u2014 below the 75\u00b0F occupied setpoint \u2014 so active cooling d",
+      "missing_data": [],
+      "forbidden_terms": []
+    },
+    {
+      "event_id": "EVT-106",
+      "timestamp": "2026-05-26T16:37:36.342060",
+      "evaluation_passed": true,
+      "detection": "Unit flagged for supply air temperature averaging 67.4\u00b0F \u2014 12.4\u00b0F above the 55\u00b0F discharge target \u2014 with both cooling stages active and OAT at 50.8\u00b0F.",
+      "diagnosis_summary": "SAT averaged 67.4\u00b0F (range: 64.8\u201370.3\u00b0F) against a 55\u00b0F target, with Stage 1 at 100% and Stage 2 at 75% across the full 4-hour event. OAT at 50.8\u00b0F is below the 55\u00b0F cooling lockout threshold; however, the operator note confirms cooling was intentionally kept on during this data run, so lockout beha",
+      "missing_data": [],
+      "forbidden_terms": []
+    },
+    {
+      "event_id": "EVT-106",
+      "timestamp": "2026-05-26T17:08:00.154444",
+      "evaluation_passed": true,
+      "detection": "Unit flagged for supply air temperature averaging 67.4\u00b0F \u2014 12.4\u00b0F above the 55\u00b0F discharge target \u2014 with both cooling stages active and OAT at 50.8\u00b0F.",
+      "diagnosis_summary": "SAT averaged 67.4\u00b0F (range: 64.8\u201370.3\u00b0F) against a 55\u00b0F target, with Stage 1 at 100% and Stage 2 at 75% across the full 4-hour event. OAT at 50.8\u00b0F is below the 55\u00b0F cooling lockout threshold; however, the operator note confirms cooling was intentionally kept on during this data run, so lockout beha",
+      "missing_data": [],
+      "forbidden_terms": []
+    },
+    {
+      "event_id": "EVT-106",
+      "timestamp": "2026-05-26T17:13:31.742656",
+      "evaluation_passed": true,
+      "detection": "Unit flagged for supply air temperature averaging 67.4\u00b0F \u2014 12.4\u00b0F above the 55\u00b0F discharge target \u2014 with both cooling stages active and OAT at 50.8\u00b0F.",
+      "diagnosis_summary": "SAT averaged 67.4\u00b0F (range: 64.8\u201370.3\u00b0F) against a 55\u00b0F target, with Stage 1 at 100% and Stage 2 at 75% across the full 4-hour event. OAT at 50.8\u00b0F is below the 55\u00b0F cooling lockout threshold; however, the operator note confirms cooling was intentionally kept on during this data run. Zone temp avera",
+      "missing_data": [],
+      "forbidden_terms": []
+    },
+    {
+      "event_id": "EVT-106",
+      "timestamp": "2026-05-26T17:15:53.892632",
+      "evaluation_passed": true,
+      "detection": "Unit flagged for supply air temperature averaging 67.4\u00b0F \u2014 12.4\u00b0F above the 55\u00b0F discharge target \u2014 with both cooling stages active and OAT at 50.8\u00b0F.",
+      "diagnosis_summary": "SAT averaged 67.4\u00b0F (range: 64.8\u201370.3\u00b0F) against a 55\u00b0F target, with Stage 1 at 100% and Stage 2 at 75% across the full 4-hour event. OAT at 50.8\u00b0F is below the 55\u00b0F cooling lockout threshold; however, the operator note confirms cooling was intentionally kept on during this data run, so lockout beha",
+      "missing_data": [],
+      "forbidden_terms": []
+    }
+  ]
+}
